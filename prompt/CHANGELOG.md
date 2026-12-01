@@ -4,6 +4,19 @@ The prompt in [`vibe-gaming.md`](vibe-gaming.md) is copied into a coding agent a
 
 Every change comes from building a game with the prompt from an empty folder and writing down where the agent, or the person following step 4 in Tripo Studio, went wrong.
 
+## 1.3 — 2026-12-01
+
+Tripo's updated MCP server now returns downloadable animation clips from `retarget_model` (both `retarget_result.download_url` and `get_model_asset.animations`), so the agent can handle the whole of stage 4 — including animated characters — without handing them back to Tripo Studio on the web.
+
+**From a full retest of all 39 MCP tools after the 2026-12-01 server update:**
+
+- **All of stage 4 now runs through the MCP when connected.** Props, scenery, split-part objects, heroes and animated characters all have verified end-to-end MCP pipelines. Web Animate is no longer required for characters; [`tripo-studio-steps.md`](tripo-studio-steps.md) remains as the manual fallback when MCP is not connected.
+- **Model versions in one place.** Stage 4 states the MCP model versions once (Smart Mesh v2; HD v3.1 for heroes and split parts) so switching heroes to H3.5 once MCP adds it is a single-line update.
+- **Explicit pipelines per asset kind.** Props and scenery generate on Smart Mesh v2 and run `export_model` to GLB (Smart Mesh's `model_url` delivers FBX). Split-part objects run HD `generate_parts` → `complete_model` → `smart_low_poly_model` → `texture_model`, reading `part_names` from the GLB's `tripo_part_N` nodes because `parts_known` is always `false`. Heroes run HD → `smart_low_poly_model` (with `do_bake`) → `rig_model` (`mixamo`) → `retarget_model` per preset; HD clips come back as GLB and play directly.
+- **Smart Mesh character clips and custom motions.** Smart Mesh character clips come back as FBX with a Z-up Hips track (+90° X, Y/Z swapped), so stage 4–5 instruct the agent to either apply a -90° X fix to the Hips track on load or merge the rigged FBX and clip FBXs into one GLB in Blender. Custom motions run `text_to_motion` followed by `retarget_model` (`user_generated`) onto the `mixamo`-rigged model.
+- **Credits, recovery and download expiry.** Before every credit-spending step the agent reports the credit cost and confirms (MCP has no balance API and no free retries), runs one job at a time, resumes interrupted jobs by `idempotency_key`, and downloads signed URLs immediately into `public/assets/` (links expire after 24 hours).
+- **Steps 5 & 6: separate clips and no double compression.** Stage 5 binds separate MCP clips to the rigged character by bone name via `AnimationMixer` (locking/centring Hips X/Z root motion as needed) and loads meshopt-compressed + quantized MCP GLBs with `MeshoptDecoder`. Stage 6 skips re-compressing MCP GLBs.
+
 ## 1.2 — 2026-11-27
 
 Tripo released its MCP server on 2026-11-26 (https://studio.tripo3d.ai/mcp), so the agent can now make most models itself instead of handing every one to you.
