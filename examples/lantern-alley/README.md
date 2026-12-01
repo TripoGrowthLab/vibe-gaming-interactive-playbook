@@ -15,7 +15,7 @@ No models are included, so the game runs in greybox: every character and prop is
 ## Get the Tripo look
 
 1. `assets.json` lists all 10 models: id, size, triangle budget, animations and the full generation prompt.
-2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_lantern_alley_readme). Characters need Auto Rig plus the animations named in their entry.
+2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_lantern_alley_readme) (or generate them through [Tripo MCP](https://studio.tripo3d.ai/mcp) with your coding agent; since this example was built before prompt 1.2, ask your agent to wire `MeshoptDecoder` and bind the separate MCP animation clips or merge them in Blender). Characters need Auto Rig plus the animations named in their entry.
 3. Export GLB, name it after the id (`hero.glb`, `boss.glb`, `crate.glb`, …) and put it in `public/assets/`.
 4. Reload. The game switches to models as soon as they load; any file that is missing stays greybox. If `thug_kicker.glb` or `thug_crusher.glb` is missing, that enemy is shown as a recoloured Sprat or Slab.
 

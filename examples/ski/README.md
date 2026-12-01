@@ -15,7 +15,7 @@ No models are included, so the game runs in greybox: the skier and every obstacl
 ## Get the Tripo look
 
 1. `assets.json` lists all 8 models: id, size, triangle budget, animations and the full generation prompt.
-2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_ski_readme). The skier needs Auto Rig, `idle` and `defeat_02` from the animation library, and `ski_glide` made with Text to Motion from the description in its entry.
+2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_ski_readme) (or generate them through [Tripo MCP](https://studio.tripo3d.ai/mcp) with your coding agent; since this example was built before prompt 1.2, ask your agent to wire `MeshoptDecoder` and bind the separate MCP animation clips or merge them in Blender). The skier needs Auto Rig, `idle` and `defeat_02` from the animation library, and `ski_glide` made with Text to Motion from the description in its entry.
 3. Export GLB, name it after the id (`skier.glb`, `pine_tree.glb`, …) and put it in `public/assets/`.
 4. Reload. Missing files stay greybox.
 

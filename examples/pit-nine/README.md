@@ -15,7 +15,7 @@ No models are included, so the game runs in greybox: the player, hounds and Fore
 ## Get the Tripo look
 
 1. `assets.json` lists all 8 models: id, size, triangle budget, animations and the full generation prompt.
-2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_pit_nine_readme). Only the player is rigged; the hound and the Foreman are split into parts with Segment and moved in code.
+2. Make each one in [Tripo Studio](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=example_pit_nine_readme) (or generate them through [Tripo MCP](https://studio.tripo3d.ai/mcp) with your coding agent; since this example was built before prompt 1.2, ask your agent to wire `MeshoptDecoder` and bind the separate MCP animation clips or merge them in Blender). Only the player is rigged; the hound and the Foreman are split into parts with Segment and moved in code.
 3. Export GLB, name it after the id (`player.glb`, `foreman.glb`, …) and put it in `public/assets/`. The Mecha Pop version of each is `<id>_mecha_pop.glb`.
 4. Reload. Missing files stay greybox.
 
