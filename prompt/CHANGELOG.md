@@ -4,6 +4,24 @@ The prompt in [`vibe-gaming.md`](vibe-gaming.md) is copied into a coding agent a
 
 Every change comes from building a game with the prompt from an empty folder and writing down where the agent, or the person following step 4 in Tripo Studio, went wrong.
 
+## 1.3 — 2026-12-02
+
+People that animate now go through the MCP too, so with the MCP connected the agent makes every model and step 4 no longer sends you back to Tripo Studio.
+
+**From a run through the MCP rig and animation tools (2026-12-01), with the clips played in three.js:**
+
+- **People that animate move to the agent.** A person is generated, rigged as a biped with the mixamo skeleton, and each animation is applied to it, either a library preset (walk, run, idle, slash) or a motion made with text to motion first. Each animation comes back as its own clip file without the mesh, and every clip played on the rigged model's skeleton in three.js. The 1.2 line that kept these people with you is gone.
+- **Clips are separate files.** Exporting the rigged model does not carry the animations, so the agent saves the model and one clip per animation, loads each clip (GLB from a high-detail model, FBX from Smart Mesh in this run) and checks that every track finds a bone of the same name. A clip may carry its own name, so the agent names it after the animation it asked for.
+- **Heroes use the newest high-detail model.** The prompt now says to pick the newest high-detail version the MCP offers, H3.5 when it is listed, instead of naming one version, so it does not go stale when Tripo adds a model.
+- **Links expire.** Download links from the MCP are short-lived; the agent asks for a new one instead of retrying an old link.
+- The Studio steps page is now the fallback for when the MCP is not connected or an entry fails twice.
+
+**From building a small game with 1.3 from an empty folder through the MCP (Lantern Run, 2026-12-02): one hero person made with H3.5, rigged, three library animations and one Text to Motion animation, played in three.js:**
+
+- **H3.5 is in the MCP** as high-detail `v3.5-20261108`. The hero came back in about 80 seconds with 19,428 triangles and three 4K maps. Its lowest face limit is 20,000, so a hero person (10,000) always needs reducing.
+- **Reducing a whole model needs its node name.** Smart low poly asks for part names, but a model that was never split lists none; passing the one node name inside its GLB worked (9,139 triangles). The prompt now says so. After reducing, the colour and metal-rough maps came back at 2K and the normal map at 4K, so the hero line now says "up to 4K".
+- **The whole chain closed.** Rig (biped, mixamo, 65 bones) → idle, run and cheer as presets → "dodge: a small courier rolls forward on the ground and gets back up" through Text to Motion and then applied. Every preset and motion finished in under 10 seconds, each clip came back as its own GLB, and all 66 tracks of every clip found a bone of the same name. The dodge clip was named after its description, as step 5 warns. The roll stayed on the ground (hips dropped to 0.09 m). All 16 library names in step 3 exist as presets.
+
 ## 1.2 — 2026-11-27
 
 Tripo released its MCP server on 2026-11-26 (https://studio.tripo3d.ai/mcp), so the agent can now make most models itself instead of handing every one to you.
