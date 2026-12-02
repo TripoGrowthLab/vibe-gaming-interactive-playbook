@@ -16,6 +16,12 @@ People that animate now go through the MCP too, so with the MCP connected the ag
 - **Links expire.** Download links from the MCP are short-lived; the agent asks for a new one instead of retrying an old link.
 - The Studio steps page is now the fallback for when the MCP is not connected or an entry fails twice.
 
+**From building a small game with 1.3 from an empty folder through the MCP (Lantern Run, 2026-12-02): one hero person made with H3.5, rigged, three library animations and one Text to Motion animation, played in three.js:**
+
+- **H3.5 is in the MCP** as high-detail `v3.5-20261108`. The hero came back in about 80 seconds with 19,428 triangles and three 4K maps. Its lowest face limit is 20,000, so a hero person (10,000) always needs reducing.
+- **Reducing a whole model needs its node name.** Smart low poly asks for part names, but a model that was never split lists none; passing the one node name inside its GLB worked (9,139 triangles). The prompt now says so. After reducing, the colour and metal-rough maps came back at 2K and the normal map at 4K, so the hero line now says "up to 4K".
+- **The whole chain closed.** Rig (biped, mixamo, 65 bones) → idle, run and cheer as presets → "dodge: a small courier rolls forward on the ground and gets back up" through Text to Motion and then applied. Every preset and motion finished in under 10 seconds, each clip came back as its own GLB, and all 66 tracks of every clip found a bone of the same name. The dodge clip was named after its description, as step 5 warns. The roll stayed on the ground (hips dropped to 0.09 m). All 16 library names in step 3 exist as presets.
+
 ## 1.2 — 2026-11-27
 
 Tripo released its MCP server on 2026-11-26 (https://studio.tripo3d.ai/mcp), so the agent can now make most models itself instead of handing every one to you.
