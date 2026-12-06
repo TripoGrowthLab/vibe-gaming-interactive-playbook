@@ -4,6 +4,16 @@ The prompt in [`vibe-gaming.md`](vibe-gaming.md) is copied into a coding agent a
 
 Every change comes from building a game with the prompt from an empty folder and writing down where the agent, or the person following step 4 in Tripo Studio, went wrong.
 
+## 1.4 — 2026-12-06
+
+The prompt is saved to PLAYBOOK.md instead of AGENTS.md, so a finished game does not keep steering every later coding session.
+
+**From a list maintainer's review ([acvnace/awesome-vibe-coding-resources#408](https://github.com/acvnace/awesome-vibe-coding-resources/pull/408), 2026-12-05), not yet from a build:**
+
+- **The playbook lives in its own file.** 1.1 put the whole prompt in AGENTS.md so a long build outlives the agent's memory. The cost was that every session in that folder, even after the game was done, read itself into the six-stage workflow. Now the prompt goes to PLAYBOOK.md, and AGENTS.md holds only how to run and build the game plus one line: while PROGRESS.md lists a next stage, read PLAYBOOK.md and PROGRESS.md first. The memory across a long build is kept; it stops when the build does.
+- **The last stage closes the build.** When the last stage is done the agent writes in PROGRESS.md that the build is finished, so later sessions treat the folder as an ordinary project.
+- The next build from an empty folder confirms this line; if an agent skips PLAYBOOK.md between stages, the line moves back.
+
 ## 1.3 — 2026-12-02
 
 People that animate now go through the MCP too, so with the MCP connected the agent makes every model and step 4 no longer sends you back to Tripo Studio.

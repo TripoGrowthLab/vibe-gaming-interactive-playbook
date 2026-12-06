@@ -1,6 +1,6 @@
 # Vibe Gaming Prompt
 
-Version 1.3 · 2026-12-02
+Version 1.4 · 2026-12-06
 
 Copy everything below the line into your coding agent.
 
@@ -10,7 +10,7 @@ Help me make a small 3D browser game, step by step. I have never made a game bef
 
 Before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
 
-Once I have answered, start a git repository, save this whole prompt word for word to AGENTS.md, and add a CLAUDE.md that only says to read AGENTS.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Read both at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it.
+Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Write an AGENTS.md with only how to run and build the game and one line: "While PROGRESS.md lists a next stage, read PLAYBOOK.md and PROGRESS.md before changing anything." Add a CLAUDE.md that only says to read AGENTS.md. Read PLAYBOOK.md and PROGRESS.md at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write in PROGRESS.md that the build is finished, so later sessions work on the game as an ordinary project instead of following this playbook.
 
 Then work in stages. Stop at the end of every stage, tell me how to try it, and wait for my feedback:
 

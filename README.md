@@ -1,6 +1,6 @@
 # Vibe Gaming Interactive Playbook
 
-[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.3](https://img.shields.io/badge/Prompt-1.3-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
+[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.4](https://img.shields.io/badge/Prompt-1.4-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
 
 <p>
   <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-✓-238636?style=flat-square"></a>
@@ -52,7 +52,7 @@ Help me make a small 3D browser game, step by step. I have never made a game bef
 
 Before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
 
-Once I have answered, start a git repository, save this whole prompt word for word to AGENTS.md, and add a CLAUDE.md that only says to read AGENTS.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Read both at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it.
+Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Write an AGENTS.md with only how to run and build the game and one line: "While PROGRESS.md lists a next stage, read PLAYBOOK.md and PROGRESS.md before changing anything." Add a CLAUDE.md that only says to read AGENTS.md. Read PLAYBOOK.md and PROGRESS.md at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write in PROGRESS.md that the build is finished, so later sessions work on the game as an ordinary project instead of following this playbook.
 
 Then work in stages. Stop at the end of every stage, tell me how to try it, and wait for my feedback:
 
