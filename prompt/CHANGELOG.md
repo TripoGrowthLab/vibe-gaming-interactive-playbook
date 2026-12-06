@@ -2,17 +2,18 @@
 
 The prompt in [`vibe-gaming.md`](vibe-gaming.md) is copied into a coding agent as-is. This file explains why lines changed; the prompt itself carries no commentary.
 
-Every change comes from building a game with the prompt from an empty folder and writing down where the agent, or the person following step 4 in Tripo Studio, went wrong.
+Changes come from building a game with the prompt from an empty folder, or from documented feedback; a build writes down where the agent, or the person following step 4 in Tripo Studio, went wrong.
 
 ## 1.4 — 2026-12-06
 
 The prompt is saved to PLAYBOOK.md instead of AGENTS.md, so a finished game does not keep steering every later coding session.
 
-**From a list maintainer's review ([acvnace/awesome-vibe-coding-resources#408](https://github.com/acvnace/awesome-vibe-coding-resources/pull/408), 2026-12-05), not yet from a build:**
+**From a list maintainer's review ([acvnace/awesome-vibe-coding-resources#408](https://github.com/acvnace/awesome-vibe-coding-resources/pull/408), 2026-12-05) and a second-model review of this change; not yet from a build:**
 
-- **The playbook lives in its own file.** 1.1 put the whole prompt in AGENTS.md so a long build outlives the agent's memory. The cost was that every session in that folder, even after the game was done, read itself into the six-stage workflow. Now the prompt goes to PLAYBOOK.md, and AGENTS.md holds only how to run and build the game plus one line: while PROGRESS.md lists a next stage, read PLAYBOOK.md and PROGRESS.md first. The memory across a long build is kept; it stops when the build does.
-- **The last stage closes the build.** When the last stage is done the agent writes in PROGRESS.md that the build is finished, so later sessions treat the folder as an ordinary project.
-- The next build from an empty folder confirms this line; if an agent skips PLAYBOOK.md between stages, the line moves back.
+- **The playbook lives in its own file and runs only when asked.** 1.1 put the whole prompt in AGENTS.md so a long build outlives the agent's memory, but every later session in that folder, even after the game was done, read itself into the six-stage workflow. Now the prompt goes to PLAYBOOK.md; AGENTS.md holds how to run and build the game and one line: when I ask to continue the playbook, read PLAYBOOK.md and PROGRESS.md first. Continuing is something the person asks for, not something every session does.
+- **CLAUDE.md is `@AGENTS.md`.** An import Claude Code follows every time, instead of a sentence it may or may not act on.
+- **PROGRESS.md carries the pause.** It records the current stage, the next step, decisions and any feedback still owed, and is updated before every pause and committed with the stage, so "continue the playbook" in a fresh session lands on the right step. After the last stage the next step is Finished.
+- The next build from an empty folder confirms this across sessions; if a fresh session does not pick up the right step, the line changes again.
 
 ## 1.3 — 2026-12-02
 

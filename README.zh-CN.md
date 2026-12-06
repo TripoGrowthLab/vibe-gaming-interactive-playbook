@@ -35,6 +35,8 @@
 2. **回答问题，试玩灰盒。** agent 最多问 5 个问题，写一页设计文档，用简单几何体把游戏搭出来。你来玩，说哪里不对，它改完再测。
 3. **做模型，换进去。** agent 写好 `assets.json` 和一张模型清单，最多标出两件要做成高精度的主角资产。你照 [Tripo Studio 操作步骤](prompt/tripo-studio-steps.md) 生成、导出 GLB，agent 把模型放进游戏，并逐个对照灰盒检查。
 
+隔天换了新会话？在同一个文件夹里说 **"continue the playbook"**（继续 playbook），agent 会读 `PLAYBOOK.md` 和 `PROGRESS.md`，从上次停下的地方接着做。
+
 想先看看成品？克隆本仓库，运行任意一个[示例游戏](#example-games)。
 
 <a id="the-prompt"></a>
@@ -50,9 +52,9 @@
 ```text
 Help me make a small 3D browser game, step by step. I have never made a game before.
 
-Before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
+If I ask you to continue the playbook, read PLAYBOOK.md and PROGRESS.md first, pick up at the step recorded there and follow any feedback I left; skip the questions below. For a new build, before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
 
-Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Write an AGENTS.md with only how to run and build the game and one line: "While PROGRESS.md lists a next stage, read PLAYBOOK.md and PROGRESS.md before changing anything." Add a CLAUDE.md that only says to read AGENTS.md. Read PLAYBOOK.md and PROGRESS.md at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write in PROGRESS.md that the build is finished, so later sessions work on the game as an ordinary project instead of following this playbook.
+Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Write an AGENTS.md with only how to run and build the game and one line: "When I ask to continue the playbook, read PLAYBOOK.md and PROGRESS.md first." Add a CLAUDE.md that only contains @AGENTS.md. Keep a short PROGRESS.md: the current stage, what is next, what we decided and any feedback you are still waiting for from me; update it before every pause. Commit at the end of every stage that works, together with its PROGRESS.md update, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write Finished as the next step.
 
 Then work in stages. Stop at the end of every stage, tell me how to try it, and wait for my feedback:
 
