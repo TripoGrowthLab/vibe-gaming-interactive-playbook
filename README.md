@@ -1,6 +1,6 @@
 # Vibe Gaming Interactive Playbook
 
-[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.3](https://img.shields.io/badge/Prompt-1.3-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
+[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.4](https://img.shields.io/badge/Prompt-1.4-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
 
 <p>
   <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-✓-238636?style=flat-square"></a>
@@ -35,6 +35,8 @@ Paste one prompt into your coding agent. It designs a small browser game with yo
 2. **Answer, then play the greybox.** The agent asks up to five questions, writes a one-page design and builds the game from simple shapes. Play it and say what feels wrong; it fixes and retests.
 3. **Make the models, then swap them in.** The agent writes `assets.json` and a table of every model, marking up to two heroes to make in high detail. Make them with the [Tripo Studio steps](prompt/tripo-studio-steps.md), export GLB, and the agent puts them in the game and checks each one against its greybox.
 
+Coming back in a new session? Open the same folder and say **"continue the playbook"**; the agent reads `PLAYBOOK.md` and `PROGRESS.md` and picks up where you stopped.
+
 Want to see the result before you start? Clone this repository and run any [example game](#example-games).
 
 <a id="the-prompt"></a>
@@ -50,9 +52,9 @@ Version 1.1 · 2026-10-09 · about 3,000 words. Copy the block below (the copy b
 ```text
 Help me make a small 3D browser game, step by step. I have never made a game before.
 
-Before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
+If I ask you to continue the playbook, read PLAYBOOK.md and PROGRESS.md first, pick up at the step recorded there and follow any feedback I left; skip the questions below. For a new build, before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
 
-Once I have answered, start a git repository, save this whole prompt word for word to AGENTS.md, and add a CLAUDE.md that only says to read AGENTS.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Read both at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it.
+Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Write an AGENTS.md with only how to run and build the game and one line: "When I ask to continue the playbook, read PLAYBOOK.md and PROGRESS.md first." Add a CLAUDE.md that only contains @AGENTS.md. Keep a short PROGRESS.md: the current stage, what is next, what we decided and any feedback you are still waiting for from me; update it before every pause. Commit at the end of every stage that works, together with its PROGRESS.md update, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write Finished as the next step.
 
 Then work in stages. Stop at the end of every stage, tell me how to try it, and wait for my feedback:
 

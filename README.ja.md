@@ -1,6 +1,6 @@
 # Vibe Gaming インタラクティブ・プレイブック
 
-[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.3](https://img.shields.io/badge/Prompt-1.3-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
+[![Stars](https://img.shields.io/github/stars/TripoGrowthLab/vibe-gaming-interactive-playbook?style=flat-square&color=14c9e6)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [![Prompt 1.4](https://img.shields.io/badge/Prompt-1.4-7c3aed?style=flat-square)](prompt/vibe-gaming.md) [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE) [![check](https://img.shields.io/github/actions/workflow/status/TripoGrowthLab/vibe-gaming-interactive-playbook/check.yml?branch=main&style=flat-square&label=examples%20build)](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/actions/workflows/check.yml)
 
 <p>
   <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-64748b?style=flat-square"></a>
@@ -35,6 +35,8 @@
 2. **質問に答えて、グレーボックス版を遊ぶ。** エージェントが最大 5 つ質問し、1 ページの設計書を書き、シンプルな形だけでゲームを組み立てます。遊んでみて気になった点を伝えれば、直してテストし直します。
 3. **モデルを作って差し替える。** エージェントが `assets.json` とモデルの一覧表を書き出し、高精細に作る主役アセットを最大 2 つ指定します。[Tripo Studio の手順](prompt/tripo-studio-steps.md)どおりに生成して GLB で書き出せば、エージェントがゲームに組み込み、ひとつずつグレーボックス版と見比べてチェックします。
 
+新しいセッションで再開するときは、同じフォルダで **"continue the playbook"** と伝えてください。エージェントが `PLAYBOOK.md` と `PROGRESS.md` を読み、前回の続きから進めます。
+
 先に完成形を見たいなら、このリポジトリをクローンして[サンプルゲーム](#example-games)を動かしてみてください。
 
 <a id="the-prompt"></a>
@@ -50,9 +52,9 @@
 ```text
 Help me make a small 3D browser game, step by step. I have never made a game before.
 
-Before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
+If I ask you to continue the playbook, read PLAYBOOK.md and PROGRESS.md first, pick up at the step recorded there and follow any feedback I left; skip the questions below. For a new build, before you write any code, ask me up to 5 short questions in one message: what the game is about, the one thing the player does, keyboard or phone or both, the art style, and anything I already have. Wait for my answers.
 
-Once I have answered, start a git repository, save this whole prompt word for word to AGENTS.md, and add a CLAUDE.md that only says to read AGENTS.md. Keep a short PROGRESS.md: what is done, what we decided and what is next. Read both at the start of every stage, and commit at the end of every stage that works, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it.
+Once I have answered, start a git repository and save this whole prompt word for word to PLAYBOOK.md. Write an AGENTS.md with only how to run and build the game and one line: "When I ask to continue the playbook, read PLAYBOOK.md and PROGRESS.md first." Add a CLAUDE.md that only contains @AGENTS.md. Keep a short PROGRESS.md: the current stage, what is next, what we decided and any feedback you are still waiting for from me; update it before every pause. Commit at the end of every stage that works, together with its PROGRESS.md update, so we can go back if a later change breaks something; each time, tell me the one command that takes us back to it. When the last stage is done, write Finished as the next step.
 
 Then work in stages. Stop at the end of every stage, tell me how to try it, and wait for my feedback:
 
