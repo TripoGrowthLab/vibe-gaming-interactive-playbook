@@ -21,7 +21,7 @@
 
 **プロンプト 1 つ · 6 ステージ · サンプルゲーム 3 本 · 3 本とも人の介入 0 回**
 
-[はじめに](#start-here) · [プロンプト](#the-prompt) · [サンプルゲーム](#example-games) · [モデルを用意する](#get-the-models) · [ディスカッション](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [更新履歴](prompt/CHANGELOG.md) · [Web ガイド ↗](https://www.tripo3d.ai/ja/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_ja_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_ja_nav)
+[はじめに](#start-here) · [インストール](#install) · [プロンプト](#the-prompt) · [サンプルゲーム](#example-games) · [モデルを用意する](#get-the-models) · [ディスカッション](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [更新履歴](prompt/CHANGELOG.md) · [Web ガイド ↗](https://www.tripo3d.ai/ja/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_ja_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_ja_nav)
 
 <img src="assets/greybox-to-models.webp" width="100%" alt="各サンプルゲームがグレーボックスから Tripo モデルに切り替わる様子">
 
@@ -38,6 +38,26 @@
 新しいセッションで再開するときは、同じフォルダで **"continue the playbook"** と伝えてください。エージェントが `PLAYBOOK.md` と `PROGRESS.md` を読み、前回の続きから進めます。
 
 先に完成形を見たいなら、このリポジトリをクローンして[サンプルゲーム](#example-games)を動かしてみてください。
+
+<a id="install"></a>
+
+## Skill / Claude Code プラグインとしてインストール
+
+毎回プロンプトを貼るのが面倒なら、インストールしておき、空のフォルダでエージェントに 3D ゲームを作りたいと伝えてください。Tripo MCP をつなげば、モデルもエージェントが自分で作ります（見積もりを伝えてから、あなたの Tripo Studio クレジットを使います）。
+
+**Claude Code**（プラグインに Tripo MCP が入っています。インストール後に `/mcp` を実行し、`tripo` を選んで Tripo アカウントでサインイン）：
+
+```text
+/plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+/plugin install vibe-gaming@vibe-gaming-playbook
+```
+
+**Codex、Cursor など skills を読むエージェント**（2 行目は Codex で Tripo MCP をつなぐもので、任意）：
+
+```bash
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook
+codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
+```
 
 <a id="the-prompt"></a>
 

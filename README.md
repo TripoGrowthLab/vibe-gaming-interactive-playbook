@@ -21,7 +21,7 @@ Paste one prompt into your coding agent. It designs a small browser game with yo
 
 **1 prompt · 6 stages · 3 example games · 0 human interventions in all three builds**
 
-[Start here](#start-here) · [The prompt](#the-prompt) · [Example games](#example-games) · [Get the models](#get-the-models) · [Discussions](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [Changelog](prompt/CHANGELOG.md) · [Web guide ↗](https://www.tripo3d.ai/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_nav)
+[Start here](#start-here) · [Install](#install) · [The prompt](#the-prompt) · [Example games](#example-games) · [Get the models](#get-the-models) · [Discussions](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [Changelog](prompt/CHANGELOG.md) · [Web guide ↗](https://www.tripo3d.ai/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_nav)
 
 <img src="assets/greybox-to-models.webp" width="100%" alt="Each example game switching from its greybox to Tripo models">
 
@@ -38,6 +38,26 @@ Paste one prompt into your coding agent. It designs a small browser game with yo
 Coming back in a new session? Open the same folder and say **"continue the playbook"**; the agent reads `PLAYBOOK.md` and `PROGRESS.md` and picks up where you stopped.
 
 Want to see the result before you start? Clone this repository and run any [example game](#example-games).
+
+<a id="install"></a>
+
+## Install as a skill / Claude Code plugin
+
+Rather not paste the prompt each time? Install it, open an empty folder and ask your agent to make a 3D game. With the Tripo MCP connected, the agent also makes the models itself, using your Tripo Studio credits after it tells you the estimate.
+
+**Claude Code** (the plugin includes the Tripo MCP; after installing, run `/mcp`, pick `tripo` and sign in with your Tripo account):
+
+```text
+/plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+/plugin install vibe-gaming@vibe-gaming-playbook
+```
+
+**Codex, Cursor and other agents that read skills** (the second line connects the Tripo MCP in Codex and is optional):
+
+```bash
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook
+codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
+```
 
 <a id="the-prompt"></a>
 

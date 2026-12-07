@@ -10,7 +10,7 @@ The prompt gets better one pitfall at a time. Every line in [`prompt/CHANGELOG.m
 
 ## Pull requests
 
-- Change the prompt only in `prompt/vibe-gaming.md`, then run `node scripts/sync-prompt.mjs` to copy it into the READMEs (English, 简体中文, 日本語), and add a CHANGELOG row that says which line changed and which pitfall it prevents.
+- Change the prompt only in `prompt/vibe-gaming.md`, then run `node scripts/sync-prompt.mjs` to copy it into the READMEs (English, 简体中文, 日本語, Tiếng Việt) and the skill (`plugin/skills/vibe-gaming/SKILL.md`), and add a CHANGELOG row that says which line changed and which pitfall it prevents.
 - Each example is its own npm project. Before you open a PR, run `npm ci && npm run build` in every example you touched.
 - Never commit `*.glb` or other model files, `.env` files, credentials, or personal contact details. The `check` workflow rejects them.
 

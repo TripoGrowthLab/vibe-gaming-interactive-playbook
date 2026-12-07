@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vibe-gaming-playbook",
+  "description": "Make a small 3D browser game with your coding agent, step by step, with models from Tripo.",
+  "owner": {
+    "name": "TripoGrowthLab"
+  },
+  "plugins": [
+    {
+      "name": "vibe-gaming",
+      "description": "The Vibe Gaming playbook as a skill: design, greybox, 3D models through the Tripo MCP, and publish a small three.js game. Includes the Tripo Studio MCP server (sign in with your own Tripo account).",
+      "source": "./plugin",
+      "category": "development",
+      "homepage": "https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook"
+    }
+  ]
+}
