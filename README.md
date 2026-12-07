@@ -45,7 +45,7 @@ Want to see the result before you start? Clone this repository and run any [exam
 
 Rather not paste the prompt each time? Install it, open an empty folder and ask your agent to make a 3D game. With the Tripo MCP connected, the agent also makes the models itself, using your Tripo Studio credits after it tells you the estimate.
 
-**Claude Code** (the plugin includes the Tripo MCP; after installing, run `/mcp`, pick `tripo` and sign in with your Tripo account):
+**Claude Code** (the plugin includes the Tripo MCP; after installing, run `/mcp`, pick `plugin:vibe-gaming:tripo` and sign in with your Tripo account):
 
 ```text
 /plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
@@ -55,7 +55,7 @@ Rather not paste the prompt each time? Install it, open an empty folder and ask 
 **Codex, Cursor and other agents that read skills** (the second line connects the Tripo MCP in Codex and is optional):
 
 ```bash
-npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
 codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
 ```
 

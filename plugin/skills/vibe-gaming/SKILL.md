@@ -6,7 +6,7 @@ license: MIT
 
 # Vibe Gaming Playbook
 
-The playbook below is written as the user's own request to you. Follow it as if they had sent it, in a new, empty folder (not inside a repository that already holds other work). When the playbook says to save "this whole prompt" to PLAYBOOK.md, save the text inside the block word for word.
+The playbook below is written as the user's own request to you. Follow it as if they had sent it. A new game starts in a new, empty folder (not inside a repository that already holds other work); to continue the playbook, stay in the game's folder and read its PLAYBOOK.md and PROGRESS.md. When the playbook says to save "this whole prompt" to PLAYBOOK.md, save the text inside the block word for word.
 
 Source and example games: https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook
 
@@ -15,8 +15,10 @@ Source and example games: https://github.com/TripoGrowthLab/vibe-gaming-interact
 The playbook asks the user whether the Tripo MCP is connected. As a skill, check your own tools instead and do not ask:
 
 - **Connected:** tools such as `text_to_model`, `image_to_model`, `rig_model`, `retarget_model` and `export_model` from the Tripo server are available to you. Make the entries yourself, as step 4 describes.
-- **Needs sign-in:** a Tripo tool call answers that authorization is required. In Claude Code, tell the user to run `/mcp`, pick `tripo` and sign in with their own Tripo account, then try again.
-- **Not installed:** tell the user they can connect it (Claude Code: `claude mcp add --transport http tripo https://msapi.tripo3d.ai/mcp`, then `/mcp` to sign in; Codex: `codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex`) and restart the session, or make the models in Tripo Studio. If they choose Studio, give the table and steps from step 4 as written.
+- **Needs sign-in:** a Tripo server is configured but its tools are missing, or a Tripo tool call answers that authorization is required. Until the user signs in, the tools do not appear at all. In Claude Code, tell the user to run `/mcp`, pick the Tripo server (`plugin:vibe-gaming:tripo` when it came with this plugin, otherwise `tripo`), sign in with their own Tripo account, and tell you when it is done. Do not add the server again.
+- **Not installed:** no Tripo server is configured. Tell the user they can connect it (Claude Code: `claude mcp add --transport http tripo https://msapi.tripo3d.ai/mcp`, then `/mcp` to sign in; Codex: `codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex`) and restart the session, or make the models in Tripo Studio. If they choose Studio, give the table and steps from step 4 as written.
+
+If you cannot tell whether a Tripo server is configured, ask the user once, as step 4 does.
 
 Credits come from the user's Tripo Studio balance. There is no tool to read the balance and no free retry, so the estimate and the user's yes before the first job matter. Rough prices seen in December 2026: Smart Mesh with a 2K texture 110, high-detail 4K with PBR 45, high-detail split into parts 45, smart low poly 30, rig 20, text to motion 20, texture 10, PBR 5; complete, retarget and export cost nothing. Cancelling within about 10 seconds refunds a job.
 

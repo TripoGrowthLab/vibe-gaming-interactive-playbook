@@ -45,7 +45,7 @@
 
 毎回プロンプトを貼るのが面倒なら、インストールしておき、空のフォルダでエージェントに 3D ゲームを作りたいと伝えてください。Tripo MCP をつなげば、モデルもエージェントが自分で作ります（見積もりを伝えてから、あなたの Tripo Studio クレジットを使います）。
 
-**Claude Code**（プラグインに Tripo MCP が入っています。インストール後に `/mcp` を実行し、`tripo` を選んで Tripo アカウントでサインイン）：
+**Claude Code**（プラグインに Tripo MCP が入っています。インストール後に `/mcp` を実行し、`plugin:vibe-gaming:tripo` を選んで Tripo アカウントでサインイン）：
 
 ```text
 /plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
@@ -55,7 +55,7 @@
 **Codex、Cursor など skills を読むエージェント**（2 行目は Codex で Tripo MCP をつなぐもので、任意）：
 
 ```bash
-npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
 codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
 ```
 

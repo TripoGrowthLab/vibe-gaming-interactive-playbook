@@ -19,7 +19,11 @@ const check = process.argv.includes('--check');
 let stale = 0;
 for (const file of TARGETS) {
   const text = readFileSync(file, 'utf8');
-  if (!text.includes('<!-- prompt:start -->')) throw new Error(`${file} has no prompt block`);
+  const start = text.split('<!-- prompt:start -->').length - 1;
+  const end = text.split('<!-- prompt:end -->').length - 1;
+  if (start !== 1 || end !== 1 || text.indexOf('<!-- prompt:end -->') < text.indexOf('<!-- prompt:start -->')) {
+    throw new Error(`${file} needs exactly one <!-- prompt:start --> followed by one <!-- prompt:end -->`);
+  }
   const next = text.replace(/<!-- prompt:start -->[\s\S]*?<!-- prompt:end -->/, () => block);
   if (next === text) continue;
   if (check) { console.error(`${file}: prompt is out of date, run node scripts/sync-prompt.mjs`); stale++; }

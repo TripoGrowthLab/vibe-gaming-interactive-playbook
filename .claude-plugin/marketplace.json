@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "vibe-gaming-playbook",
   "description": "Make a small 3D browser game with your coding agent, step by step, with models from Tripo.",
   "owner": {

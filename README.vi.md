@@ -45,7 +45,7 @@ Muốn xem kết quả trước khi bắt đầu? Clone repo này và chạy b�
 
 Không muốn dán prompt mỗi lần? Hãy cài nó, mở một thư mục trống và nhờ agent làm một game 3D. Khi đã kết nối Tripo MCP, agent tự tạo luôn mô hình, dùng credit Tripo Studio của bạn sau khi báo trước chi phí ước tính.
 
-**Claude Code** (plugin có sẵn Tripo MCP; sau khi cài, chạy `/mcp`, chọn `tripo` và đăng nhập bằng tài khoản Tripo của bạn):
+**Claude Code** (plugin có sẵn Tripo MCP; sau khi cài, chạy `/mcp`, chọn `plugin:vibe-gaming:tripo` và đăng nhập bằng tài khoản Tripo của bạn):
 
 ```text
 /plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
@@ -55,7 +55,7 @@ Không muốn dán prompt mỗi lần? Hãy cài nó, mở một thư mục tr�
 **Codex, Cursor và các agent khác đọc được skill** (dòng thứ hai kết nối Tripo MCP trong Codex, không bắt buộc):
 
 ```bash
-npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
 codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
 ```
 
