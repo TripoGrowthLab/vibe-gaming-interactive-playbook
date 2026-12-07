@@ -21,7 +21,7 @@
 
 **1 条提示词 · 6 个阶段 · 3 个示例游戏 · 3 个游戏都是 0 次人工干预**
 
-[从这里开始](#start-here) · [提示词](#the-prompt) · [示例游戏](#example-games) · [获取模型](#get-the-models) · [讨论区](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [更新记录](prompt/CHANGELOG.md) · [网页版指南 ↗](https://www.tripo3d.ai/zh/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_zh_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_zh_nav)
+[从这里开始](#start-here) · [安装](#install) · [提示词](#the-prompt) · [示例游戏](#example-games) · [获取模型](#get-the-models) · [讨论区](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [更新记录](prompt/CHANGELOG.md) · [网页版指南 ↗](https://www.tripo3d.ai/zh/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_zh_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_zh_nav)
 
 <img src="assets/greybox-to-models.webp" width="100%" alt="每个示例游戏从灰盒切换到 Tripo 模型">
 
@@ -38,6 +38,26 @@
 隔天换了新会话？在同一个文件夹里说 **"continue the playbook"**（继续 playbook），agent 会读 `PLAYBOOK.md` 和 `PROGRESS.md`，从上次停下的地方接着做。
 
 想先看看成品？克隆本仓库，运行任意一个[示例游戏](#example-games)。
+
+<a id="install"></a>
+
+## 安装为 Skill / Claude Code 插件
+
+不想每次都粘贴提示词？装上它，打开一个空文件夹，让 agent 帮你做一个 3D 游戏。连上 Tripo MCP 后，模型也由 agent 自己生成，先报预估积分再用你的 Tripo Studio 积分。
+
+**Claude Code**（插件自带 Tripo MCP；装好后运行 `/mcp`，选 `plugin:vibe-gaming:tripo`，用你的 Tripo 账号登录）：
+
+```text
+/plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+/plugin install vibe-gaming@vibe-gaming-playbook
+```
+
+**Codex、Cursor 等支持 skills 的 agent**（第二行在 Codex 里连接 Tripo MCP，可选）：
+
+```bash
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
+codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
+```
 
 <a id="the-prompt"></a>
 

@@ -21,7 +21,7 @@ Dán một prompt vào coding agent của bạn. Agent cùng bạn thiết kế 
 
 **1 prompt · 6 giai đoạn · 3 game mẫu · 0 lần con người can thiệp trong cả ba game**
 
-[Bắt đầu](#start-here) · [Prompt](#the-prompt) · [Game mẫu](#example-games) · [Lấy mô hình](#get-the-models) · [Thảo luận](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [Nhật ký thay đổi](prompt/CHANGELOG.md) · [Hướng dẫn trên web ↗](https://www.tripo3d.ai/vi/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_vi_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_vi_nav)
+[Bắt đầu](#start-here) · [Cài đặt](#install) · [Prompt](#the-prompt) · [Game mẫu](#example-games) · [Lấy mô hình](#get-the-models) · [Thảo luận](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/discussions) · [Nhật ký thay đổi](prompt/CHANGELOG.md) · [Hướng dẫn trên web ↗](https://www.tripo3d.ai/vi/tutorials/vibe-gaming?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_vi_nav_hub) · [Tripo Studio ↗](https://studio.tripo3d.ai/?utm_source=github&utm_medium=referral&utm_campaign=vibe_gaming_interactive_handbook&utm_content=readme_vi_nav)
 
 <img src="assets/greybox-to-models.webp" width="100%" alt="Từng game mẫu chuyển từ greybox sang mô hình Tripo">
 
@@ -38,6 +38,26 @@ Dán một prompt vào coding agent của bạn. Agent cùng bạn thiết kế 
 Quay lại trong một phiên mới? Mở đúng thư mục đó và nói **"continue the playbook"**; agent sẽ đọc `PLAYBOOK.md` và `PROGRESS.md` rồi làm tiếp từ chỗ bạn dừng.
 
 Muốn xem kết quả trước khi bắt đầu? Clone repo này và chạy bất kỳ [game mẫu](#example-games) nào.
+
+<a id="install"></a>
+
+## Cài dưới dạng skill / plugin Claude Code
+
+Không muốn dán prompt mỗi lần? Hãy cài nó, mở một thư mục trống và nhờ agent làm một game 3D. Khi đã kết nối Tripo MCP, agent tự tạo luôn mô hình, dùng credit Tripo Studio của bạn sau khi báo trước chi phí ước tính.
+
+**Claude Code** (plugin có sẵn Tripo MCP; sau khi cài, chạy `/mcp`, chọn `plugin:vibe-gaming:tripo` và đăng nhập bằng tài khoản Tripo của bạn):
+
+```text
+/plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+/plugin install vibe-gaming@vibe-gaming-playbook
+```
+
+**Codex, Cursor và các agent khác đọc được skill** (dòng thứ hai kết nối Tripo MCP trong Codex, không bắt buộc):
+
+```bash
+npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
+codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
+```
 
 <a id="the-prompt"></a>
 

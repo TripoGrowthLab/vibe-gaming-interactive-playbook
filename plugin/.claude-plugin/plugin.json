@@ -1,0 +1,21 @@
+{
+  "name": "vibe-gaming",
+  "displayName": "Vibe Gaming",
+  "description": "Make a small 3D browser game with your coding agent, step by step: design, greybox, 3D models through the Tripo MCP, and publish. Includes the Tripo Studio MCP server; sign in with your own Tripo account through /mcp.",
+  "author": {
+    "name": "TripoGrowthLab",
+    "url": "https://github.com/TripoGrowthLab"
+  },
+  "homepage": "https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook",
+  "repository": "https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.tripo3d.ai/privacy",
+  "keywords": [
+    "game",
+    "3d",
+    "threejs",
+    "vite",
+    "tripo",
+    "playbook"
+  ]
+}
