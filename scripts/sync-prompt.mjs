@@ -1,5 +1,6 @@
 // Copies the prompt (everything below the first --- line of prompt/vibe-gaming.md) into the
-// <!-- prompt:start --> … <!-- prompt:end --> block of each README and of the skill.
+// <!-- prompt:start --> … <!-- prompt:end --> block of each README and of the skill, and sets the
+// Codex plugin version to the prompt version (Codex caches an installed plugin by version).
 //   node scripts/sync-prompt.mjs          rewrite them
 //   node scripts/sync-prompt.mjs --check  exit 1 if one is out of date
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -28,5 +29,14 @@ for (const file of TARGETS) {
   if (next === text) continue;
   if (check) { console.error(`${file}: prompt is out of date, run node scripts/sync-prompt.mjs`); stale++; }
   else { writeFileSync(file, next); console.log(`${file}: updated`); }
+}
+const CODEX_MANIFEST = 'plugin/.codex-plugin/plugin.json';
+const promptVersion = source.match(/^Version (\d+\.\d+) /m)?.[1];
+if (!promptVersion) throw new Error('prompt/vibe-gaming.md needs a "Version X.Y ·" line');
+const manifest = readFileSync(CODEX_MANIFEST, 'utf8');
+const nextManifest = manifest.replace(/"version": "[^"]*"/, `"version": "${promptVersion}.0"`);
+if (nextManifest !== manifest) {
+  if (check) { console.error(`${CODEX_MANIFEST}: version is not ${promptVersion}.0, run node scripts/sync-prompt.mjs`); stale++; }
+  else { writeFileSync(CODEX_MANIFEST, nextManifest); console.log(`${CODEX_MANIFEST}: updated`); }
 }
 process.exit(stale ? 1 : 0);

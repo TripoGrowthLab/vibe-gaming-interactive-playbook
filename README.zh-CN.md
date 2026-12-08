@@ -41,7 +41,7 @@
 
 <a id="install"></a>
 
-## 安装为 Skill / Claude Code 插件
+## 安装为 Skill / Claude Code 或 Codex 插件
 
 不想每次都粘贴提示词？装上它，打开一个空文件夹，让 agent 帮你做一个 3D 游戏。连上 Tripo MCP 后，模型也由 agent 自己生成，先报预估积分再用你的 Tripo Studio 积分。
 
@@ -52,11 +52,18 @@
 /plugin install vibe-gaming@vibe-gaming-playbook
 ```
 
-**Codex、Cursor 等支持 skills 的 agent**（第二行在 Codex 里连接 Tripo MCP，可选）：
+**Codex**（插件自带 Tripo MCP；第三行用你的 Tripo 账号登录）：
+
+```bash
+codex plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+codex plugin add vibe-gaming@vibe-gaming-playbook
+codex mcp login tripo
+```
+
+**Cursor 等支持 skills 的 agent**：
 
 ```bash
 npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
-codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
 ```
 
 <a id="the-prompt"></a>
