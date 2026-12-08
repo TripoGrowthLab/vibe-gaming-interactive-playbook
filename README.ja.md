@@ -41,7 +41,7 @@
 
 <a id="install"></a>
 
-## Skill / Claude Code プラグインとしてインストール
+## Skill / Claude Code・Codex プラグインとしてインストール
 
 毎回プロンプトを貼るのが面倒なら、インストールしておき、空のフォルダでエージェントに 3D ゲームを作りたいと伝えてください。Tripo MCP をつなげば、モデルもエージェントが自分で作ります（見積もりを伝えてから、あなたの Tripo Studio クレジットを使います）。
 
@@ -52,11 +52,18 @@
 /plugin install vibe-gaming@vibe-gaming-playbook
 ```
 
-**Codex、Cursor など skills を読むエージェント**（2 行目は Codex で Tripo MCP をつなぐもので、任意）：
+**Codex**（プラグインに Tripo MCP が入っています。3 行目で Tripo アカウントにサインイン）：
+
+```bash
+codex plugin marketplace add TripoGrowthLab/vibe-gaming-interactive-playbook
+codex plugin add vibe-gaming@vibe-gaming-playbook
+codex mcp login tripo
+```
+
+**Cursor など skills を読むエージェント**：
 
 ```bash
 npx skills add TripoGrowthLab/vibe-gaming-interactive-playbook --global
-codex mcp add tripo --url https://msapi.tripo3d.ai/mcp --oauth-client-id studio-codex
 ```
 
 <a id="the-prompt"></a>
